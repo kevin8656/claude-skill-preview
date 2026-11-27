@@ -1,4 +1,4 @@
-/* themes.css：配色與霧面玻璃。預設配色是 daylight（晨白）；只有選 navy 而且沒加 --glass 時不載入這份。
+/* themes.css：配色與霧面玻璃。預設配色是 daylight（晨白）；每頁都會載入這份。
    每套配色只換「主色、點綴色、底色」這幾個變數；綠＝完成、黃＝注意、紅＝風險這三個意思色每套都一樣，不要改。
    想自己做一套：複製任一段 body.pv-theme-xxx，改名、改色，產頁時用 --theme xxx。 */
 /* 深藍暖米 */
@@ -133,28 +133,28 @@ body.pv-glass .pv-card-tag,body.pv-glass .pv-callout-tag{border-radius:999px;pad
 body.pv-glass .pv-step::before{box-shadow:0 0 0 4px rgb(var(--pv-navy-d-rgb) / .08)}
 
 /* ── 重點框（霧面玻璃與預設晨白共用）：顏色像染進玻璃，左邊淡淡一層色、往右透明；不放粗色條、不放實心色塊 ── */
-:is(body.pv-glass,body.pv-theme-daylight) .pv-callout{--c:var(--pv-muted);--c-rgb:95 107 120;
+:is(body.pv-glass,body[class*="pv-theme-"]) .pv-callout{--c:var(--pv-muted);--c-rgb:95 107 120;
   border:1px solid rgb(var(--c-rgb) / .26);border-left-width:1px;border-radius:18px;
   background:linear-gradient(105deg,rgb(var(--c-rgb) / .22) 0%,rgb(var(--c-rgb) / .09) 45%,rgb(var(--c-rgb) / .03) 100%),rgb(255 255 255 / .55);
   box-shadow:inset 0 1px 0 rgb(255 255 255 / .9),0 10px 28px rgb(var(--c-rgb) / .08)}
-:is(body.pv-glass,body.pv-theme-daylight) .pv-callout--blue{--c:var(--pv-navy);--c-rgb:var(--pv-navy-d-rgb)}
-:is(body.pv-glass,body.pv-theme-daylight) .pv-callout--green{--c:var(--pv-green);--c-rgb:47 122 82}
-:is(body.pv-glass,body.pv-theme-daylight) .pv-callout--amber{--c:var(--pv-amber);--c-rgb:168 101 10}
-:is(body.pv-glass,body.pv-theme-daylight) .pv-callout--red{--c:var(--pv-red);--c-rgb:178 59 59}
-:is(body.pv-glass,body.pv-theme-daylight) .pv-callout-tag{display:inline-flex;align-items:center;gap:6px;background:rgb(var(--c-rgb) / .12);color:var(--c);
+:is(body.pv-glass,body[class*="pv-theme-"]) .pv-callout--blue{--c:var(--pv-navy);--c-rgb:var(--pv-navy-d-rgb)}
+:is(body.pv-glass,body[class*="pv-theme-"]) .pv-callout--green{--c:var(--pv-green);--c-rgb:47 122 82}
+:is(body.pv-glass,body[class*="pv-theme-"]) .pv-callout--amber{--c:var(--pv-amber);--c-rgb:168 101 10}
+:is(body.pv-glass,body[class*="pv-theme-"]) .pv-callout--red{--c:var(--pv-red);--c-rgb:178 59 59}
+:is(body.pv-glass,body[class*="pv-theme-"]) .pv-callout-tag{display:inline-flex;align-items:center;gap:6px;background:rgb(var(--c-rgb) / .12);color:var(--c);
   border:1px solid rgb(var(--c-rgb) / .22);border-radius:999px;padding:1px 10px 1px 8px}
-:is(body.pv-glass,body.pv-theme-daylight) .pv-callout-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px rgb(var(--c-rgb) / .16)}
-:is(body.pv-glass,body.pv-theme-daylight) .pv-callout-title{color:var(--pv-ink)}
-:is(body.pv-glass,body.pv-theme-daylight) .pv-callout--decide{border:2px solid rgb(var(--pv-navy-d-rgb) / .55);background:rgb(255 255 255 / .74)}
+:is(body.pv-glass,body[class*="pv-theme-"]) .pv-callout-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px rgb(var(--c-rgb) / .16)}
+:is(body.pv-glass,body[class*="pv-theme-"]) .pv-callout-title{color:var(--pv-ink)}
+:is(body.pv-glass,body[class*="pv-theme-"]) .pv-callout--decide{border:2px solid rgb(var(--pv-navy-d-rgb) / .55);background:rgb(255 255 255 / .74)}
 /* 卡片上的「建議」標籤、架構圖的層名：一樣改成淡色膠囊 */
-:is(body.pv-glass,body.pv-theme-daylight) .pv-card-tag{background:rgb(var(--pv-navy-d-rgb) / .10);color:var(--pv-navy);border:1px solid rgb(var(--pv-navy-d-rgb) / .18);border-radius:999px;padding:1px 10px}
-:is(body.pv-glass,body.pv-theme-daylight) .pv-layer-name{background:rgb(255 255 255 / .72);color:var(--pv-ink);border:1px solid var(--g-edge,var(--pv-line));border-radius:10px}
-:is(body.pv-glass,body.pv-theme-daylight) .pv-layer[data-tone="1"] .pv-layer-name{color:var(--pv-navy)}
-:is(body.pv-glass,body.pv-theme-daylight) .pv-layer[data-tone="2"] .pv-layer-name{color:var(--pv-green)}
-:is(body.pv-glass,body.pv-theme-daylight) .pv-layer[data-tone="3"] .pv-layer-name{color:var(--pv-amber)}
+:is(body.pv-glass,body[class*="pv-theme-"]) .pv-card-tag{background:rgb(var(--pv-navy-d-rgb) / .10);color:var(--pv-navy);border:1px solid rgb(var(--pv-navy-d-rgb) / .18);border-radius:999px;padding:1px 10px}
+:is(body.pv-glass,body[class*="pv-theme-"]) .pv-layer-name{background:rgb(255 255 255 / .72);color:var(--pv-ink);border:1px solid var(--g-edge,var(--pv-line));border-radius:10px}
+:is(body.pv-glass,body[class*="pv-theme-"]) .pv-layer[data-tone="1"] .pv-layer-name{color:var(--pv-navy)}
+:is(body.pv-glass,body[class*="pv-theme-"]) .pv-layer[data-tone="2"] .pv-layer-name{color:var(--pv-green)}
+:is(body.pv-glass,body[class*="pv-theme-"]) .pv-layer[data-tone="3"] .pv-layer-name{color:var(--pv-amber)}
 /* 訊息卡裡的提醒：同一套染色做法 */
-:is(body.pv-glass,body.pv-theme-daylight) #doc .pv-flag{background:linear-gradient(105deg,rgb(168 101 10 / .14),rgb(168 101 10 / .04) 60%,rgb(255 255 255 / 0)),rgb(255 255 255 / .5);border:1px solid rgb(168 101 10 / .18);border-radius:12px}
-:is(body.pv-glass,body.pv-theme-daylight) #doc .pv-flag.must{background:linear-gradient(105deg,rgb(178 59 59 / .14),rgb(178 59 59 / .04) 60%,rgb(255 255 255 / 0)),rgb(255 255 255 / .5);border-color:rgb(178 59 59 / .2)}
+:is(body.pv-glass,body[class*="pv-theme-"]) #doc .pv-flag{background:linear-gradient(105deg,rgb(168 101 10 / .14),rgb(168 101 10 / .04) 60%,rgb(255 255 255 / 0)),rgb(255 255 255 / .5);border:1px solid rgb(168 101 10 / .18);border-radius:12px}
+:is(body.pv-glass,body[class*="pv-theme-"]) #doc .pv-flag.must{background:linear-gradient(105deg,rgb(178 59 59 / .14),rgb(178 59 59 / .04) 60%,rgb(255 255 255 / 0)),rgb(255 255 255 / .5);border-color:rgb(178 59 59 / .2)}
 
 /* ── 對照、架構、時間軸：內層格子只用半透明，不疊模糊 ── */
 body.pv-glass .pv-compare-old,body.pv-glass .pv-compare-new{border-radius:14px}
@@ -307,6 +307,6 @@ body.pv-glass.pv-theme-daylight .pv-tocbtn.is-fab{background:rgb(255 255 255 / .
 /* 晨白的「說明」框：主色那組是中性墨色，這裡指定回藍色，不然會變成灰框 */
 :is(body.pv-glass,body.pv-theme-daylight).pv-theme-daylight .pv-callout--blue{--c:var(--pv-navy);--c-rgb:36 86 166}
 /* 「說明」「白話」這類灰色框：灰色漸層看起來髒，改成接近白的底、細灰框，只靠標籤小圓點分辨 */
-:is(body.pv-glass,body.pv-theme-daylight) .pv-callout--gray{--c:var(--pv-muted);--c-rgb:120 128 140;
+:is(body.pv-glass,body[class*="pv-theme-"]) .pv-callout--gray{--c:var(--pv-muted);--c-rgb:120 128 140;
   background:linear-gradient(105deg,rgb(120 128 140 / .07) 0%,rgb(120 128 140 / .02) 50%,rgb(255 255 255 / 0) 100%),rgb(255 255 255 / .72);
   border-color:rgb(120 128 140 / .18);box-shadow:inset 0 1px 0 rgb(255 255 255 / .9),0 6px 18px rgb(30 34 42 / .04)}

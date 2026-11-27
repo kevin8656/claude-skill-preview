@@ -81,8 +81,7 @@ def page(title, key, main, *, round_no=1, legacy=True, system_fonts=True, wide=F
     if legacy:
         css = '\n'.join(p.read_text(encoding='utf-8') for p in LEGACY_CSS) + '\n'
     css += (HERE / 'shell-navy.css').read_text(encoding='utf-8')
-    if theme != 'navy' or glass:   # 只有深藍暖米不用 themes.css（它的顏色就寫在 shell-navy.css 裡）
-        css += '\n' + (HERE / 'themes.css').read_text(encoding='utf-8')
+    css += '\n' + (HERE / 'themes.css').read_text(encoding='utf-8')   # 配色、霧面玻璃、六套共用的淡色重點框
     skin = f' pv-theme-{theme}' + (' pv-glass' if glass else '')
     js = (HERE / 'runtime.js').read_text(encoding='utf-8')
     return f'''<!DOCTYPE html>
