@@ -17,6 +17,10 @@
   --pv-radius:14px; --pv-shadow:none;
   --pv-font-sys:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;
   --pv-w:800px;
+  /* 配色用的 RGB 三元組（給半透明用）與首屏專用色；換配色只要換這幾個 */
+  --pv-sand-rgb:232 219 184; --pv-navy-d-rgb:21 37 56;
+  --pv-hero-ink:#e9e2cc; --pv-ask-ink:#f3ecd8; --pv-hero-strong:#fff; --pv-on-accent:#fff;
+  --pv-hero-bg:radial-gradient(120% 140% at 100% 0%,rgb(var(--pv-sand-rgb) / .16) 0,rgb(var(--pv-sand-rgb) / 0) 55%),linear-gradient(135deg,var(--pv-navy-d) 0%,var(--pv-navy) 60%,var(--pv-navy-m) 100%);
 }
 /* 字型兩種：只給自己看的頁可用裝置內建中文字（整頁一個檔）；給別人看的頁用自帶字型（旁邊要帶 preview-fonts/） */
 html.pv-sysfont{--pv-font-sans:var(--pv-font-sys);--pv-font-mono:ui-monospace,Menlo,Consolas,monospace}
@@ -58,21 +62,21 @@ body{margin:0;background:var(--pv-canvas);color:var(--pv-ink);font-family:var(--
 @media(max-width:640px){#doc .pv-figrow{grid-template-columns:1fr}}
 
 /* 首屏：結論、要他做的事、期限，不用往下捲就知道要幹嘛 */
-.pv-hero{margin:16px 0 0;border-radius:22px;padding:clamp(22px,5vw,40px);color:#e9e2cc;
-  background:radial-gradient(120% 140% at 100% 0%,rgba(232,219,184,.16) 0,rgba(232,219,184,0) 55%),linear-gradient(135deg,var(--pv-navy-d) 0%,var(--pv-navy) 60%,var(--pv-navy-m) 100%)}
-.pv-hero .pv-tag{display:inline-block;font-size:13px;letter-spacing:.05em;border:1px solid rgba(232,219,184,.45);border-radius:999px;padding:2px 12px;color:var(--pv-sand-b)}
+.pv-hero{margin:16px 0 0;border-radius:22px;padding:clamp(22px,5vw,40px);color:var(--pv-hero-ink);
+  background:var(--pv-hero-bg)}
+.pv-hero .pv-tag{display:inline-block;font-size:13px;letter-spacing:.05em;border:1px solid rgb(var(--pv-sand-rgb) / .45);border-radius:999px;padding:2px 12px;color:var(--pv-sand-b)}
 #doc .pv-hero h1{margin-top:14px;font-size:clamp(25px,4.2vw,36px);color:var(--pv-sand-b)}
-#doc .pv-hero .pv-lead{margin:12px 0 0;color:#e9e2cc}
+#doc .pv-hero .pv-lead{margin:12px 0 0;color:var(--pv-hero-ink)}
 .pv-asks{margin-top:20px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 @media(min-width:720px){.pv-asks{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}}
-#doc a.pv-ask,.pv-ask{display:block;text-decoration:none;background:rgba(232,219,184,.09);border:1px solid rgba(232,219,184,.3);border-radius:14px;padding:12px 14px;color:#f3ecd8;min-width:0}
-.pv-ask b{display:block;font-size:24px;line-height:1.25;color:#fff}
+#doc a.pv-ask,.pv-ask{display:block;text-decoration:none;background:rgb(var(--pv-sand-rgb) / .09);border:1px solid rgb(var(--pv-sand-rgb) / .3);border-radius:14px;padding:12px 14px;color:var(--pv-ask-ink);min-width:0}
+.pv-ask b{display:block;font-size:24px;line-height:1.25;color:var(--pv-hero-strong)}
 .pv-ask span{display:block;font-size:13.5px;line-height:1.5}
 #doc .pv-due{margin:14px 0 0;font-size:14px;color:var(--pv-sand)}
 #doc .pv-hero a:not(.pv-ask){color:var(--pv-sand-b)}
 .pv-hero code{color:var(--pv-navy)}
 .pv-hero .pv-badges{display:flex;flex-wrap:wrap;gap:6px;margin:0}
-.pv-hero .pv-badge{display:inline-block;font-size:13px;letter-spacing:.05em;border:1px solid rgba(232,219,184,.45);border-radius:999px;padding:2px 12px;color:var(--pv-sand-b);background:none}
+.pv-hero .pv-badge{display:inline-block;font-size:13px;letter-spacing:.05em;border:1px solid rgb(var(--pv-sand-rgb) / .45);border-radius:999px;padding:2px 12px;color:var(--pv-sand-b);background:none}
 /* 簡單版首屏：原文審稿頁與沒寫首屏的舊頁用，只放標題與一句說明 */
 .pv-hero.is-compact{padding:clamp(18px,4vw,30px)}
 #doc .pv-hero.is-compact h1{font-size:clamp(22px,3.4vw,29px)}
@@ -223,7 +227,7 @@ textarea.pv-note{display:block;width:100%;font:inherit;font-size:15px;line-heigh
 .pv-var-chg{color:var(--pv-muted);font-size:13.5px}
 
 /* 底部進度列：還剩幾件、跳到下一件、複製結果 */
-.pv-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgba(21,37,56,.97);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
+.pv-bar{position:fixed;left:0;right:0;bottom:0;z-index:30;background:rgb(var(--pv-navy-d-rgb) / .97);color:#fff;padding:10px 16px calc(10px + env(safe-area-inset-bottom,0px))}
 .pv-bar-in{max-width:var(--pv-w);margin:0 auto;display:flex;align-items:center;gap:10px}
 .pv-bar-txt{flex:1;min-width:0;font-size:13.5px;line-height:1.35}
 .pv-bar-txt b{font-size:16px;font-variant-numeric:tabular-nums}
@@ -253,9 +257,9 @@ body.pv-nobar .pv-toast,body.pv-nobar .pv-fallback{bottom:24px}
    點開是浮層（手機是從進度列上方升起的底部抽屜），不佔左欄、不擠內文，也不蓋住進度列。 */
 .pv-tocbtn{flex:none;font:inherit;font-size:15px;font-weight:700;color:#fff;background:transparent;border:1px solid rgba(255,255,255,.32);border-radius:10px;padding:8px 11px;min-height:44px;min-width:44px;cursor:pointer}
 .pv-tocbtn[aria-expanded="true"]{background:var(--pv-sand);border-color:var(--pv-sand);color:var(--pv-navy)}
-.pv-tocbtn.is-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:36;background:rgba(21,37,56,.95);border-color:transparent;border-radius:999px;padding:8px 18px;min-height:46px;box-shadow:0 4px 14px rgba(21,37,56,.28)}
+.pv-tocbtn.is-fab{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:36;background:rgb(var(--pv-navy-d-rgb) / .95);border-color:transparent;border-radius:999px;padding:8px 18px;min-height:46px;box-shadow:0 4px 14px rgb(var(--pv-navy-d-rgb) / .28)}
 .pv-tocbtn.is-fab[aria-expanded="true"]{background:var(--pv-sand)}
-.pv-toc{position:fixed;z-index:38;display:none;flex-direction:column;left:16px;bottom:calc(var(--pv-bar-real,0px) + 8px);width:min(340px,calc(100vw - 24px));max-height:min(70vh,calc(100dvh - var(--pco-bar-h,0px) - var(--pv-bar-real,0px) - 24px));background:#fff;color:var(--pv-ink);border:1px solid var(--pv-line);border-radius:16px;box-shadow:0 10px 34px rgba(21,37,56,.24);overflow:hidden;font-family:var(--pv-font-sans,var(--pv-font-sys))}
+.pv-toc{position:fixed;z-index:38;display:none;flex-direction:column;left:16px;bottom:calc(var(--pv-bar-real,0px) + 8px);width:min(340px,calc(100vw - 24px));max-height:min(70vh,calc(100dvh - var(--pco-bar-h,0px) - var(--pv-bar-real,0px) - 24px));background:#fff;color:var(--pv-ink);border:1px solid var(--pv-line);border-radius:16px;box-shadow:0 10px 34px rgb(var(--pv-navy-d-rgb) / .24);overflow:hidden;font-family:var(--pv-font-sans,var(--pv-font-sys))}
 .pv-toc.is-on{display:flex}
 .pv-toc-head{display:flex;align-items:center;gap:8px;padding:4px 4px 4px 16px;border-bottom:1px solid var(--pv-line)}
 .pv-toc-head b{font-size:15px}
@@ -298,3 +302,10 @@ details.pv-batch>.pv-more-in>.pv-msg:first-child{margin-top:12px}
 /* 一人一則的私訊：先看這個人的背景，再看要發給他的字 */
 #doc .pv-ctx{margin:8px 0 0;font-size:14px;line-height:1.6;color:var(--pv-muted)}
 .pv-ctx b{color:var(--pv-ink);margin-right:6px}
+
+/* 表格裡整欄都是數字（金額、筆數）：靠右對齊、每個數字一樣寬，上下比大小才看得清楚；手機卡片模式照舊靠左 */
+.pv-table th.pv-numcol,.pv-table td.pv-numcol{text-align:right;font-variant-numeric:tabular-nums}
+@media(max-width:640px){.pv-table th.pv-numcol,.pv-table td.pv-numcol{text-align:left}}
+/* 訊息稿（```text）：用內文字型、自動換行，不要用程式字還得左右滑 */
+#doc pre.code[data-lang="text"]{white-space:pre-wrap;overflow-wrap:anywhere;font-family:var(--pv-font-sans,var(--pv-font-sys));font-size:15px;line-height:1.75;background:var(--pv-sand-l);padding:14px 16px}
+#doc pre.code[data-lang="text"] code{font-family:inherit;white-space:inherit}

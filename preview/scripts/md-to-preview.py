@@ -505,7 +505,7 @@ def split_lead(md):
     return '\n'.join(lines[:start] + lines[end:]), ''.join(parts)
 
 
-def make_page_navy(body, title, badges, mode, config, key, *, fold=False, hero=None, lead='', layout='sections', round_no=1, system_fonts=False):
+def make_page_navy(body, title, badges, mode, config, key, *, fold=False, hero=None, lead='', layout='sections', round_no=1, system_fonts=False, theme='daylight', glass=False):
     """深藍暖米殼。layout：sections＝每個 ## 包成一段並自動編號；sheet＝內文整份放一張白卡（原文審稿）。"""
     body = body.replace(HERO_MARK, '')
     # 正文裡若留著舊殼的徽章、提示與收合列，先拿掉再重組
@@ -543,7 +543,7 @@ def make_page_navy(body, title, badges, mode, config, key, *, fold=False, hero=N
     if mode != 'none':
         main += '<p class="pv-foot">任何一段文字都能框選留評論。要跳到別段，按下方的「目錄」。</p>'
     fold_script = FOLD_SCRIPT.replace('__FOLD_KEY__', json.dumps('pv_fold_' + key, ensure_ascii=False).replace('<', '\\u003c')) if fold else ''
-    page = shell.page(title, key, main, round_no=round_no, system_fonts=system_fonts, wide=wide, scripts=HEADING_SCRIPT + '\n' + fold_script)
+    page = shell.page(title, key, main, round_no=round_no, system_fonts=system_fonts, wide=wide, scripts=HEADING_SCRIPT + '\n' + fold_script, theme=theme, glass=glass)
     return injector.inject(page, mode=mode, config=config)
 
 
@@ -560,6 +560,9 @@ def main(argv=None):
     parser.add_argument('--fold', help='要摺疊的標題層級，逗號分隔（例 "3,4"）；長頁專用，預設不摺')
     parser.add_argument('--layout', choices=('auto', 'sections', 'sheet'), default='auto',
                         help='版面：sections＝每個 ## 一段；sheet＝內文整份放一張白卡（原文審稿）。auto：加了 --no-lint 或摺疊 ## 時用 sheet')
+    parser.add_argument('--theme', choices=shell.THEMES, default='daylight',
+                        help='配色：daylight 晨白（預設，全白）、navy 深藍暖米、graphite 石墨黑白、ocean 海洋青、indigo 靛紫、cocoa 可可棕')
+    parser.add_argument('--glass', action='store_true', help='霧面玻璃質感，可以跟任何配色一起用')
     parser.add_argument('--round', type=int, default=1, help='第幾輪審稿，寫進匯出的機器碼（預設 1）')
     args = parser.parse_args(argv)
     src, dst = Path(args.source), Path(args.output)
@@ -587,7 +590,7 @@ def main(argv=None):
             asks = blocks.questions or blocks.todos
             layout = 'sheet' if (args.no_lint or 2 in fold_levels) and not asks else 'sections'
         page = make_page_navy(body, title, badges, mode, config, key, fold=bool(fold_levels), hero=blocks.hero,
-                              lead=lead, layout=layout, round_no=args.round, system_fonts=args.fonts == 'none')
+                              lead=lead, layout=layout, round_no=args.round, system_fonts=args.fonts == 'none', theme=args.theme, glass=args.glass)
         dst.parent.mkdir(parents=True, exist_ok=True)
         page = injector.ensure_fonts(page, dst, args.fonts)
         page = injector.ensure_favicon(page, title=title, icon=args.icon)

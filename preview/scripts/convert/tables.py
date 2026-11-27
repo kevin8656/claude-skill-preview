@@ -38,14 +38,16 @@ _OLD = re.compile(r'^(?:現在|現況|目前|原本|原來|舊|改前|之前|bef
 _NEW = re.compile(r'^(?:改完後|改後|改成|新(?!增)|之後|以後|調整後|建議|after)', re.I)
 
 
-_NUMERIC_CELL = re.compile(r'^[+-]?[\d,]+(?:\.\d+)?\s*[%％元筆條組張天個]?$')
+_NUMERIC_CELL = re.compile(r'^(?:約\s*)?[+\-−]?(?:NT\$|\$)?[\d,]+(?:\.\d+)?\s*(?:萬|億)?\s*[%％元筆條組張天個人位則封]?$')
 
 
 def _numeric_column(cells: list[str]) -> bool:
     """整欄非空格都是數值時為真（空格忽略），用來讓金額欄不折行。"""
     values = [_plain(cell).strip() for cell in cells]
     filled = [value for value in values if value]
-    return bool(filled) and all(_NUMERIC_CELL.match(value) for value in filled)
+    digits = [value for value in filled if re.search(r'\d', value)]
+    # 「待補」「—」這類沒有數字的格子最多三成；有數字的格子都要是純數值
+    return len(digits) >= 2 and len(digits) >= 0.7 * len(filled) and all(_NUMERIC_CELL.match(value) for value in digits)
 
 
 def render_table(head: list[str], rows: list[list[str]], inline) -> str:
@@ -65,7 +67,8 @@ def render_table(head: list[str], rows: list[list[str]], inline) -> str:
     lengths = [[len(_plain(row[i])) for row in normalized] for i in range(len(head))]
     narrow = [max([len(labels[i])] + lengths[i]) <= 6 for i in range(len(head))]
     # 整欄都是數值（金額、筆數、百分比）時也不折行："115,270" 被拆成兩行會讀錯位數。
-    narrow = [narrow[i] or _numeric_column([row[i] for row in normalized]) for i in range(len(head))]
+    numeric = [_numeric_column([row[i] for row in normalized]) for i in range(len(head))]
+    narrow = [narrow[i] or numeric[i] for i in range(len(head))]
     title_col = bool(head) and max(lengths[0], default=0) <= 20
     tone = ['pv-col-old' if _OLD.match(label) else 'pv-col-new' if _NEW.match(label) else '' for label in labels]
     if not ('pv-col-old' in tone and 'pv-col-new' in tone):
@@ -73,7 +76,7 @@ def render_table(head: list[str], rows: list[list[str]], inline) -> str:
     classes = 'pv-table-wrap' + (' pv-table-wrap--wide' if wide else '')
     output = [f'<div class="{classes}"><table class="pv-table"><thead><tr>']
     for i, cell in enumerate(head):
-        names = ' '.join(name for name in ('pv-nowrap' if narrow[i] else '', tone[i]) if name)
+        names = ' '.join(name for name in ('pv-nowrap' if narrow[i] else '', 'pv-numcol' if numeric[i] else '', tone[i]) if name)
         output.append(f'<th scope="col"' + (f' class="{names}"' if names else '') + f'>{inline(cell)}</th>')
     output.append('</tr></thead><tbody>')
     for row in normalized:
@@ -88,6 +91,8 @@ def render_table(head: list[str], rows: list[list[str]], inline) -> str:
                 names.append('pv-short')
             if i == 0 and title_col and size:
                 names.append('pv-card-title')
+            if numeric[i]:   # 整欄都是數字：靠右對齊、等寬數字，方便比大小
+                names.append('pv-numcol')
             if tone[i]:
                 names.append(tone[i])
             if names:

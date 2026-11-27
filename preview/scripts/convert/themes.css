@@ -1,0 +1,312 @@
+/* themes.css：配色與霧面玻璃。預設配色是 daylight（晨白）；只有選 navy 而且沒加 --glass 時不載入這份。
+   每套配色只換「主色、點綴色、底色」這幾個變數；綠＝完成、黃＝注意、紅＝風險這三個意思色每套都一樣，不要改。
+   想自己做一套：複製任一段 body.pv-theme-xxx，改名、改色，產頁時用 --theme xxx。 */
+/* 深藍暖米 */
+body.pv-theme-navy{--pv-navy:#1e3148;--pv-navy-d:#152538;--pv-navy-m:#2a4060;--pv-navy-d-rgb:21 37 56;--pv-blue:#1e3148;--pv-accent:#1e3148;--pv-accent-soft:rgb(21 37 56 / .07);
+  --pv-sand:#e8dbb8;--pv-sand-rgb:232 219 184;--pv-sand-l:#faf6ea;--pv-sand-d:#8a6d2b;--pv-sand-b:#f0e4c3;
+  --pv-canvas:#f5f3ed;--pv-blue-bg:#e8eef6;--pv-blue-line:#c9d5e3;--pv-line:#e6e1d5;--pv-ink:#1e2a38;--pv-muted:#5f6b78;--pv-gray-bg:#f1eee6;--pv-pill-bg:#f1eee6;
+  --pv-glow-1:238 220 178;--pv-glow-2:150 175 212;--pv-glow-3:200 190 222;--pv-glow-4:214 226 236}
+/* 石墨黑白 */
+body.pv-theme-graphite{--pv-navy:#24272d;--pv-navy-d:#16181c;--pv-navy-m:#3a3f47;--pv-navy-d-rgb:22 24 28;--pv-blue:#24272d;--pv-accent:#24272d;--pv-accent-soft:rgb(22 24 28 / .07);
+  --pv-sand:#dfe2e7;--pv-sand-rgb:223 226 231;--pv-sand-l:#f3f4f6;--pv-sand-d:#6b7280;--pv-sand-b:#ffffff;
+  --pv-canvas:#f4f4f2;--pv-blue-bg:#eceef1;--pv-blue-line:#cfd3da;--pv-line:#e3e3df;--pv-ink:#1d1f23;--pv-muted:#646a73;--pv-gray-bg:#efefec;--pv-pill-bg:#efefec;
+  --pv-glow-1:214 218 224;--pv-glow-2:190 198 210;--pv-glow-3:222 216 208;--pv-glow-4:236 238 240}
+/* 海洋青 */
+body.pv-theme-ocean{--pv-navy:#0e4a5a;--pv-navy-d:#08323e;--pv-navy-m:#16677a;--pv-navy-d-rgb:8 50 62;--pv-blue:#0e4a5a;--pv-accent:#0e4a5a;--pv-accent-soft:rgb(8 50 62 / .07);
+  --pv-sand:#bfe3e0;--pv-sand-rgb:191 227 224;--pv-sand-l:#eaf5f4;--pv-sand-d:#2f7f86;--pv-sand-b:#e6f6f4;
+  --pv-canvas:#f1f6f6;--pv-blue-bg:#e0eff0;--pv-blue-line:#b9d9dc;--pv-line:#d8e6e6;--pv-ink:#13303a;--pv-muted:#56707a;--pv-gray-bg:#e9f1f1;--pv-pill-bg:#e9f1f1;
+  --pv-glow-1:168 222 216;--pv-glow-2:170 206 232;--pv-glow-3:196 232 210;--pv-glow-4:240 228 204}
+/* 靛紫 */
+body.pv-theme-indigo{--pv-navy:#3b2f73;--pv-navy-d:#241c4f;--pv-navy-m:#5143a0;--pv-navy-d-rgb:36 28 79;--pv-blue:#3b2f73;--pv-accent:#3b2f73;--pv-accent-soft:rgb(36 28 79 / .07);
+  --pv-sand:#d9cff7;--pv-sand-rgb:217 207 247;--pv-sand-l:#f3f0fd;--pv-sand-d:#6a55c2;--pv-sand-b:#efeaff;
+  --pv-canvas:#f5f4fa;--pv-blue-bg:#ece8fb;--pv-blue-line:#cfc6ef;--pv-line:#e3dff0;--pv-ink:#211c3a;--pv-muted:#665f7e;--pv-gray-bg:#efedf6;--pv-pill-bg:#efedf6;
+  --pv-glow-1:212 196 246;--pv-glow-2:184 192 240;--pv-glow-3:240 206 226;--pv-glow-4:206 224 244}
+/* 可可棕 */
+body.pv-theme-cocoa{--pv-navy:#4a3426;--pv-navy-d:#2f2118;--pv-navy-m:#6b4c37;--pv-navy-d-rgb:47 33 24;--pv-blue:#4a3426;--pv-accent:#4a3426;--pv-accent-soft:rgb(47 33 24 / .07);
+  --pv-sand:#ecd3b0;--pv-sand-rgb:236 211 176;--pv-sand-l:#faf3ea;--pv-sand-d:#9a6a3a;--pv-sand-b:#f7e7cf;
+  --pv-canvas:#f7f3ee;--pv-blue-bg:#f1e8dd;--pv-blue-line:#e0ceb8;--pv-line:#e8ddd0;--pv-ink:#2e231b;--pv-muted:#76675a;--pv-gray-bg:#f2ece4;--pv-pill-bg:#f2ece4;
+  --pv-glow-1:240 214 176;--pv-glow-2:232 200 196;--pv-glow-3:206 214 186;--pv-glow-4:246 234 214}
+/* 晨白（淺色首屏） */
+body.pv-theme-daylight{--pv-navy:#2456a6;--pv-navy-d:#163a75;--pv-navy-m:#3a6fc4;--pv-navy-d-rgb:22 58 117;--pv-blue:#2456a6;--pv-accent:#2456a6;--pv-accent-soft:rgb(22 58 117 / .07);
+  --pv-sand:#a9c4ee;--pv-sand-rgb:169 196 238;--pv-sand-l:#eef4fc;--pv-sand-d:#2456a6;--pv-sand-b:#10233f;
+  --pv-canvas:#f4f6fa;--pv-blue-bg:#e6eefb;--pv-blue-line:#bcd0f0;--pv-line:#e1e6ee;--pv-ink:#18243a;--pv-muted:#5b6880;--pv-gray-bg:#eef1f6;--pv-pill-bg:#eef1f6;
+  --pv-glow-1:186 214 255;--pv-glow-2:196 196 250;--pv-glow-3:182 232 228;--pv-glow-4:255 222 205}
+/* 首屏漸層要在換了主色的地方重算一次，不然會沿用 shell-navy.css 裡的深藍 */
+body[class*="pv-theme-"]{--pv-ask-ink:var(--pv-hero-ink);--pv-hero-bg:radial-gradient(120% 140% at 100% 0%,rgb(var(--pv-sand-rgb) / .16) 0,rgb(var(--pv-sand-rgb) / 0) 55%),linear-gradient(135deg,var(--pv-navy-d) 0%,var(--pv-navy) 60%,var(--pv-navy-m) 100%);--pv-accent-soft:rgb(var(--pv-navy-d-rgb) / .07)}
+body.pv-theme-graphite{--pv-hero-ink:#d6d9de}
+body.pv-theme-ocean{--pv-hero-ink:#d4ebe8}
+body.pv-theme-indigo{--pv-hero-ink:#ded8f5}
+body.pv-theme-cocoa{--pv-hero-ink:#eadbc6}
+/* 晨白（預設）：白色首屏、藍色重點，最不挑人 */
+body.pv-theme-daylight{--pv-hero-ink:#3d4a5c;--pv-hero-strong:#10233f;
+  --pv-hero-bg:radial-gradient(90% 120% at 100% 0%,rgb(169 196 238 / .45) 0,rgb(169 196 238 / 0) 60%),linear-gradient(135deg,#ffffff 0%,#f3f7fd 100%)}
+body.pv-theme-daylight .pv-hero{border:1px solid var(--pv-line);box-shadow:0 10px 30px rgb(22 58 117 / .08)}
+body.pv-theme-daylight #doc .pv-due{color:var(--pv-navy)}
+body.pv-theme-daylight .pv-bar .pv-copy{color:var(--pv-navy-d)}
+body.pv-theme-daylight .pv-hero .pv-badge{color:var(--pv-navy)}
+body.pv-theme-daylight #doc .pv-hero a:not(.pv-ask){color:var(--pv-navy)}
+body.pv-theme-daylight #doc a.pv-ask,body.pv-theme-daylight .pv-ask{background:rgb(255 255 255 / .7)}
+
+/* ── 霧面玻璃（--glass）：卡片半透明加模糊，背後四團光跟著配色換 ── */
+body.pv-glass{
+  --pv-card:rgba(255,255,255,.56);
+  --pv-line:rgb(var(--pv-navy-d-rgb) / .10);
+  --pv-gray-bg:rgba(255,255,255,.46);
+  --pv-green-bg:rgba(221,240,229,.74); --pv-green-line:rgba(47,122,82,.24);
+  --pv-amber-bg:rgba(253,240,214,.78); --pv-amber-line:rgba(168,101,10,.22);
+  --pv-red-bg:rgba(251,229,225,.78);   --pv-red-line:rgba(178,59,59,.22);
+  --pv-pill-bg:rgb(var(--pv-navy-d-rgb) / .07);
+  --g-edge:rgba(255,255,255,.78);
+  --g-blur:blur(18px) saturate(165%);
+  --g-shadow:inset 0 1px 0 rgba(255,255,255,.85),0 1px 2px rgb(var(--pv-navy-d-rgb) / .04),0 10px 30px rgb(var(--pv-navy-d-rgb) / .07);
+  background:transparent;
+}
+/* 底色放 html；body 一定要透明，不然 z-index:-1 的柔光會被 body 自己的底色蓋住 */
+html:has(body.pv-glass){background:var(--pv-canvas,#eef0f3)}
+
+/* 背後的柔光：暖米、霧藍、鼠尾草綠、淡紫四團光，固定不跟著捲，玻璃才有東西可以「霧」 */
+body.pv-glass::before{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:
+    radial-gradient(38% 30% at 22% 10%,rgb(var(--pv-glow-1,236 210 150) / .80),rgb(var(--pv-glow-1,236 210 150) / 0) 70%),
+    radial-gradient(36% 32% at 82% 22%,rgb(var(--pv-glow-2,104 140 200) / .70),rgb(var(--pv-glow-2,104 140 200) / 0) 70%),
+    radial-gradient(42% 34% at 70% 78%,rgb(var(--pv-glow-3,120 180 150) / .62),rgb(var(--pv-glow-3,120 180 150) / 0) 70%),
+    radial-gradient(36% 30% at 18% 70%,rgb(var(--pv-glow-4,186 160 220) / .58),rgb(var(--pv-glow-4,186 160 220) / 0) 70%),
+    var(--pv-canvas,#eef0f3)}
+/* 極淡的顆粒，避免大片漸層看起來廉價 */
+body.pv-glass::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.05;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+/* ── 外層玻璃：一塊塊浮在柔光上的卡片 ── */
+body.pv-glass :is(.pv-q,.pv-msg,.pv-todo-col,.pv-paper,.pv-more,.pv-card,.pv-step,.pv-stat,.pv-table-wrap,.pv-callout,.pv-lane,.pv-layer,.pv-flow-step,.pv-flow-branch),
+body.pv-glass details.pv-batch>summary,
+body.pv-glass #doc pre{
+  background-color:var(--pv-card);
+  -webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur);
+  border:1px solid var(--g-edge);
+  box-shadow:var(--g-shadow)}
+body.pv-glass details.pv-batch{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+body.pv-glass :is(.pv-card,.pv-step,.pv-stat,.pv-msg,.pv-todo-col,.pv-q,.pv-paper,.pv-table-wrap){border-radius:18px}
+
+/* ── 首屏：主色玻璃，透出背後的光 ── */
+body.pv-glass .pv-hero{position:relative;overflow:hidden;border-radius:26px;color:var(--pv-hero-ink);
+  background:
+    radial-gradient(55% 75% at 100% 0%,rgb(var(--pv-sand-rgb) / .20),rgb(var(--pv-sand-rgb) / 0) 62%),
+    radial-gradient(60% 80% at 0% 100%,rgb(var(--pv-glow-2,104 140 200) / .34),rgb(var(--pv-glow-2,104 140 200) / 0) 62%),
+    linear-gradient(140deg,rgb(var(--pv-navy-d-rgb) / .96) 0%,rgb(var(--pv-navy-d-rgb) / .84) 100%);
+  -webkit-backdrop-filter:blur(24px) saturate(150%);backdrop-filter:blur(24px) saturate(150%);
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.22),0 20px 50px rgb(var(--pv-navy-d-rgb) / .22)}
+body.pv-glass .pv-hero::after{content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+  background:linear-gradient(180deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,0) 30%)}
+body.pv-glass .pv-hero>*{position:relative;z-index:1}
+body.pv-glass #doc .pv-hero h1{color:var(--pv-sand-b);letter-spacing:-.005em}
+body.pv-glass .pv-hero .pv-badge{background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.26);color:var(--pv-sand-b);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+body.pv-glass #doc a.pv-ask,body.pv-glass .pv-ask{background:rgba(255,255,255,.10);border:1px solid rgba(255,255,255,.22);border-radius:16px;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.14);transition:background .15s,transform .15s}
+body.pv-glass #doc a.pv-ask:hover{background:rgba(255,255,255,.17);transform:translateY(-1px)}
+body.pv-glass #doc .pv-due{color:var(--pv-sand)}
+
+/* ── 段落標題：眉標改成小膠囊，標題照舊用主色 ── */
+body.pv-glass .pv-eyebrow{display:inline-block;font-size:12.5px;letter-spacing:.08em;color:var(--pv-sand-d);
+  background:rgba(255,255,255,.55);border:1px solid var(--g-edge);border-radius:999px;padding:2px 12px;
+  -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+body.pv-glass #doc .pv-sec>h2{margin-top:10px}
+
+/* ── 題目卡：全頁最重的框，主色描邊加一圈光暈 ── */
+body.pv-glass .pv-q{background-color:rgba(255,255,255,.74);border:2px solid rgb(var(--pv-navy-d-rgb) / .55);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 4px rgb(var(--pv-navy-d-rgb) / .06),0 14px 36px rgb(var(--pv-navy-d-rgb) / .10)}
+body.pv-glass .pv-q.is-done{border-color:rgba(47,122,82,.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 0 0 4px rgba(47,122,82,.08),0 14px 36px rgb(var(--pv-navy-d-rgb) / .08)}
+body.pv-glass .pv-opt{background:rgba(255,255,255,.55);border:1px solid rgb(var(--pv-navy-d-rgb) / .10);border-radius:14px;transition:background .15s,border-color .15s}
+body.pv-glass .pv-opt:hover{background:rgba(255,255,255,.85)}
+body.pv-glass .pv-opt:has(input:checked){background:var(--pv-blue-bg);border-color:rgb(var(--pv-navy-d-rgb) / .6)}
+body.pv-glass .pv-opt input,body.pv-glass .pv-todo-col input{background:rgba(255,255,255,.9)}
+body.pv-glass .pv-opt input:checked{background:var(--pv-navy)}
+body.pv-glass .pv-todo-col input:checked{background:var(--pv-green)}
+body.pv-glass .pv-mini{background:rgba(255,255,255,.6);border-color:rgb(var(--pv-navy-d-rgb) / .16)}
+
+/* ── 卡片、數字、步驟：頂端色條改成細光條 ── */
+body.pv-glass .pv-stat{border-top:1px solid var(--g-edge);position:relative;overflow:hidden}
+body.pv-glass .pv-stat::before{content:"";position:absolute;left:16px;right:16px;top:0;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--pv-navy) 0%,rgb(var(--pv-navy-d-rgb) / .15) 100%)}
+body.pv-glass .pv-card--pick{background-color:var(--pv-blue-bg);border:1.5px solid rgb(var(--pv-navy-d-rgb) / .5)}
+body.pv-glass .pv-card-tag,body.pv-glass .pv-callout-tag{border-radius:999px;padding:1px 10px}
+body.pv-glass .pv-step::before{box-shadow:0 0 0 4px rgb(var(--pv-navy-d-rgb) / .08)}
+
+/* ── 重點框（霧面玻璃與預設晨白共用）：顏色像染進玻璃，左邊淡淡一層色、往右透明；不放粗色條、不放實心色塊 ── */
+:is(body.pv-glass,body.pv-theme-daylight) .pv-callout{--c:var(--pv-muted);--c-rgb:95 107 120;
+  border:1px solid rgb(var(--c-rgb) / .26);border-left-width:1px;border-radius:18px;
+  background:linear-gradient(105deg,rgb(var(--c-rgb) / .22) 0%,rgb(var(--c-rgb) / .09) 45%,rgb(var(--c-rgb) / .03) 100%),rgb(255 255 255 / .55);
+  box-shadow:inset 0 1px 0 rgb(255 255 255 / .9),0 10px 28px rgb(var(--c-rgb) / .08)}
+:is(body.pv-glass,body.pv-theme-daylight) .pv-callout--blue{--c:var(--pv-navy);--c-rgb:var(--pv-navy-d-rgb)}
+:is(body.pv-glass,body.pv-theme-daylight) .pv-callout--green{--c:var(--pv-green);--c-rgb:47 122 82}
+:is(body.pv-glass,body.pv-theme-daylight) .pv-callout--amber{--c:var(--pv-amber);--c-rgb:168 101 10}
+:is(body.pv-glass,body.pv-theme-daylight) .pv-callout--red{--c:var(--pv-red);--c-rgb:178 59 59}
+:is(body.pv-glass,body.pv-theme-daylight) .pv-callout-tag{display:inline-flex;align-items:center;gap:6px;background:rgb(var(--c-rgb) / .12);color:var(--c);
+  border:1px solid rgb(var(--c-rgb) / .22);border-radius:999px;padding:1px 10px 1px 8px}
+:is(body.pv-glass,body.pv-theme-daylight) .pv-callout-tag::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px rgb(var(--c-rgb) / .16)}
+:is(body.pv-glass,body.pv-theme-daylight) .pv-callout-title{color:var(--pv-ink)}
+:is(body.pv-glass,body.pv-theme-daylight) .pv-callout--decide{border:2px solid rgb(var(--pv-navy-d-rgb) / .55);background:rgb(255 255 255 / .74)}
+/* 卡片上的「建議」標籤、架構圖的層名：一樣改成淡色膠囊 */
+:is(body.pv-glass,body.pv-theme-daylight) .pv-card-tag{background:rgb(var(--pv-navy-d-rgb) / .10);color:var(--pv-navy);border:1px solid rgb(var(--pv-navy-d-rgb) / .18);border-radius:999px;padding:1px 10px}
+:is(body.pv-glass,body.pv-theme-daylight) .pv-layer-name{background:rgb(255 255 255 / .72);color:var(--pv-ink);border:1px solid var(--g-edge,var(--pv-line));border-radius:10px}
+:is(body.pv-glass,body.pv-theme-daylight) .pv-layer[data-tone="1"] .pv-layer-name{color:var(--pv-navy)}
+:is(body.pv-glass,body.pv-theme-daylight) .pv-layer[data-tone="2"] .pv-layer-name{color:var(--pv-green)}
+:is(body.pv-glass,body.pv-theme-daylight) .pv-layer[data-tone="3"] .pv-layer-name{color:var(--pv-amber)}
+/* 訊息卡裡的提醒：同一套染色做法 */
+:is(body.pv-glass,body.pv-theme-daylight) #doc .pv-flag{background:linear-gradient(105deg,rgb(168 101 10 / .14),rgb(168 101 10 / .04) 60%,rgb(255 255 255 / 0)),rgb(255 255 255 / .5);border:1px solid rgb(168 101 10 / .18);border-radius:12px}
+:is(body.pv-glass,body.pv-theme-daylight) #doc .pv-flag.must{background:linear-gradient(105deg,rgb(178 59 59 / .14),rgb(178 59 59 / .04) 60%,rgb(255 255 255 / 0)),rgb(255 255 255 / .5);border-color:rgb(178 59 59 / .2)}
+
+/* ── 對照、架構、時間軸：內層格子只用半透明，不疊模糊 ── */
+body.pv-glass .pv-compare-old,body.pv-glass .pv-compare-new{border-radius:14px}
+body.pv-glass .pv-compare-old{background:rgba(255,255,255,.42);border-color:rgba(255,255,255,.7)}
+body.pv-glass .pv-compare-new{background:rgba(221,240,229,.8);border-color:rgba(47,122,82,.22)}
+body.pv-glass .pv-compare-head .pv-compare-old{background:rgb(255 255 255 / .6);color:var(--pv-muted);border:1px solid var(--g-edge)}
+body.pv-glass .pv-compare-head .pv-compare-new{background:rgb(47 122 82 / .14);color:var(--pv-green);border:1px solid rgb(47 122 82 / .22)}
+body.pv-glass .pv-layer{border-radius:16px}
+body.pv-glass .pv-layer[data-tone="1"]{background-color:var(--pv-blue-bg)}
+body.pv-glass .pv-layer[data-tone="2"]{background-color:rgba(221,240,229,.68)}
+body.pv-glass .pv-layer[data-tone="3"]{background-color:rgba(253,240,214,.72)}
+body.pv-glass .pv-node{background:rgba(255,255,255,.72);border-color:rgba(255,255,255,.85);border-radius:12px}
+body.pv-glass .pv-tl-item::after{border-color:#fff}
+body.pv-glass .pv-tl-item[data-state="todo"]::after{background:#fff}
+body.pv-glass .pv-tl-item[data-state="now"] .pv-tl-body{background:rgba(255,255,255,.7);border:1px solid var(--g-edge);box-shadow:var(--g-shadow);border-radius:14px}
+
+/* ── 表格：表頭一條霧白，列與列之間細線 ── */
+body.pv-glass .pv-table th{background:rgba(255,255,255,.55)}
+body.pv-glass .pv-table tbody tr{background:transparent}
+body.pv-glass .pv-table td.pv-col-old{background:rgba(255,255,255,.30)}
+body.pv-glass .pv-table td.pv-col-new{background:rgba(221,240,229,.6)}
+@media(max-width:640px){
+  body.pv-glass .pv-table-wrap{background:none;border:0;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none}
+  body.pv-glass .pv-table tbody tr{background:rgba(255,255,255,.62);border:1px solid var(--g-edge);border-radius:16px;box-shadow:var(--g-shadow);
+    -webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur)}
+  body.pv-glass .pv-compare-row,body.pv-glass .pv-compare--labelled .pv-compare-row{background:rgba(255,255,255,.6);border:1px solid var(--g-edge);border-radius:18px;box-shadow:var(--g-shadow);
+    -webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur)}
+}
+
+/* ── 訊息卡：LINE 泡泡與 Email 用實一點的底，讀字不吃力 ── */
+body.pv-glass .pv-bubble{background:var(--pv-sand-l);border-color:var(--pv-sand);box-shadow:0 2px 8px rgb(var(--pv-navy-d-rgb) / .05)}
+body.pv-glass .pv-mail{background:rgba(255,255,255,.9);border-color:rgb(var(--pv-navy-d-rgb) / .10);border-radius:14px}
+body.pv-glass .pv-act button{background:rgba(255,255,255,.6);border:1px solid rgb(var(--pv-navy-d-rgb) / .14);border-radius:14px;transition:background .15s}
+body.pv-glass .pv-act button:hover{background:rgba(255,255,255,.9)}
+body.pv-glass .pv-msg.is-pass{border-color:rgba(47,122,82,.45)}
+body.pv-glass .pv-msg.is-edit{border-color:rgba(168,101,10,.6)}
+body.pv-glass .pv-tabs button,body.pv-glass .pv-filter button{background:rgba(255,255,255,.6);border-color:var(--g-edge)}
+body.pv-glass .pv-tabs button[aria-pressed="true"],body.pv-glass .pv-filter button[aria-pressed="true"]{background:var(--pv-navy);border-color:var(--pv-navy)}
+body.pv-glass textarea.pv-note{background:rgba(255,255,255,.85)}
+body.pv-glass .pv-chip{background:rgba(255,255,255,.6);border:1px solid rgb(var(--pv-navy-d-rgb) / .08)}
+body.pv-glass .pv-chip.n{background:var(--pv-navy);border-color:transparent}
+body.pv-glass :is(.pv-chip.who,.pv-chip.must,.pv-chip.look,.pv-chip.ok){border-color:transparent}
+body.pv-glass .pv-chip.who{background:var(--pv-blue-bg)}
+body.pv-glass .pv-chip.must{background:var(--pv-red-bg)}
+body.pv-glass .pv-chip.look{background:var(--pv-amber-bg)}
+body.pv-glass .pv-chip.ok{background:var(--pv-green-bg)}
+
+/* ── 待辦與明細 ── */
+body.pv-glass .pv-todo-col.you{border-top:1px solid var(--g-edge);box-shadow:inset 0 3px 0 var(--pv-navy),var(--g-shadow)}
+body.pv-glass .pv-todo-col.me{border-top:1px solid var(--g-edge);box-shadow:inset 0 3px 0 var(--pv-sand),var(--g-shadow)}
+body.pv-glass #doc .pv-todo-col li{border-top-color:rgb(var(--pv-navy-d-rgb) / .10)}
+body.pv-glass details.pv-more{border-radius:16px}
+
+/* ── 底部進度列、浮動目錄：深色玻璃膠囊，浮在畫面上 ── */
+body.pv-glass .pv-bar{left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));padding:8px 10px;border-radius:20px;
+  background:rgb(var(--pv-navy-d-rgb) / .84);-webkit-backdrop-filter:blur(22px) saturate(170%);backdrop-filter:blur(22px) saturate(170%);
+  border:1px solid rgba(255,255,255,.16);box-shadow:inset 0 1px 0 rgba(255,255,255,.14),0 14px 40px rgb(var(--pv-navy-d-rgb) / .30)}
+body.pv-glass .pv-bar-in{max-width:calc(var(--pv-w) - 8px)}
+@media(min-width:840px){body.pv-glass .pv-bar{left:50%;right:auto;width:min(calc(var(--pv-w) + 16px),calc(100vw - 24px));transform:translateX(-50%)}}
+body.pv-glass .pv-bar .pv-next{background:rgba(255,255,255,.14);border-radius:14px}
+body.pv-glass .pv-bar .pv-copy{border-radius:14px;background:var(--pv-sand);box-shadow:inset 0 1px 0 rgba(255,255,255,.6)}
+body.pv-glass .pv-tocbtn{border-radius:14px;border-color:rgba(255,255,255,.24)}
+body.pv-glass .pv-meter{background:rgba(255,255,255,.16)}
+body.pv-glass .pv-meter i{background:var(--pv-sand)}
+body.pv-glass .pv-tocbtn.is-fab{background:rgb(var(--pv-navy-d-rgb) / .72);-webkit-backdrop-filter:blur(18px) saturate(170%);backdrop-filter:blur(18px) saturate(170%);
+  border:1px solid rgba(255,255,255,.18)}
+body.pv-glass .pv-toc{bottom:calc(var(--pv-bar-real,0px) + 20px);background:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);
+  border:1px solid var(--g-edge);border-radius:20px;box-shadow:inset 0 1px 0 rgba(255,255,255,.9),0 18px 50px rgb(var(--pv-navy-d-rgb) / .22)}
+body.pv-glass .pv-toc-head{border-bottom-color:rgb(var(--pv-navy-d-rgb) / .08)}
+body.pv-glass .pv-toc-list a[aria-current="true"]{background:var(--pv-blue-bg)}
+body.pv-glass .pv-toc-list a:hover{background:rgba(255,255,255,.7)}
+body.pv-glass .pv-toast{background:rgb(var(--pv-navy-d-rgb) / .82);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
+body.pv-glass .pv-fallback{background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-radius:18px}
+body.pv-glass{padding-bottom:112px}
+@media(max-width:640px){
+  body.pv-glass .pv-bar{left:8px;right:8px;border-radius:18px}
+  body.pv-glass .pv-toc{left:8px!important;right:8px!important;bottom:calc(var(--pv-bar-real,0px) + 18px)!important;border-radius:20px;border-width:1px}
+}
+@media(min-width:1100px){
+  body.pv-glass:has(.pc-panel.show) .pv-bar,body.pv-glass:has(.pco-panel.show) .pv-bar{left:calc((100vw - var(--pv-side-w,360px))/2);right:auto}
+}
+
+/* 圖片：玻璃相框 */
+body.pv-glass #doc figure.pv-figure img{border:1px solid var(--g-edge);border-radius:16px;box-shadow:var(--g-shadow)}
+
+/* 不支援背景模糊的瀏覽器：卡片改成接近實心的白，字照樣好讀 */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+  body.pv-glass{--pv-card:rgba(255,255,255,.92)}
+  body.pv-glass .pv-bar{background:rgb(var(--pv-navy-d-rgb) / .96)}
+  body.pv-glass .pv-toc{background:#fff}
+}
+/* 系統設定「減少透明度」時一樣退回實心 */
+@media(prefers-reduced-transparency:reduce){
+  body.pv-glass{--pv-card:rgba(255,255,255,.95)}
+  body.pv-glass .pv-hero{background:linear-gradient(140deg,#152538,#1e3148)}
+}
+
+/* 頂端評論工具列與側欄也換成霧白玻璃（只在這套皮膚下，不改評論模組本身） */
+body.pv-glass .pc-bar{background:rgba(255,255,255,.66)!important;-webkit-backdrop-filter:blur(20px) saturate(170%);backdrop-filter:blur(20px) saturate(170%);border-bottom:1px solid rgba(255,255,255,.8)!important;box-shadow:0 4px 18px rgb(var(--pv-navy-d-rgb) / .06)}
+body.pv-glass .pc-panel{background:rgba(255,255,255,.78)!important;-webkit-backdrop-filter:blur(24px) saturate(170%);backdrop-filter:blur(24px) saturate(170%)}
+
+body.pv-glass.pv-theme-daylight .pv-hero{background:linear-gradient(140deg,rgb(255 255 255 / .78),rgb(243 247 253 / .66));color:var(--pv-hero-ink);border:1px solid rgb(255 255 255 / .9);box-shadow:inset 0 1px 0 #fff,0 20px 50px rgb(22 58 117 / .12)}
+body.pv-glass.pv-theme-daylight #doc .pv-hero h1{color:var(--pv-sand-b)}
+body.pv-glass.pv-theme-daylight .pv-hero .pv-badge{color:var(--pv-navy);background:rgb(255 255 255 / .6);border-color:var(--pv-blue-line)}
+body.pv-glass.pv-theme-daylight #doc a.pv-ask,body.pv-glass.pv-theme-daylight .pv-ask{background:rgb(255 255 255 / .6);border-color:var(--pv-blue-line)}
+body.pv-glass.pv-theme-daylight #doc .pv-due{color:var(--pv-navy)}
+
+/* ── 晨白第二版：真正的白（11/27 改） ──
+   底色、首屏、底部進度列都是白；深色只用中性墨色，藍色只留在「複製結果」、數字、選中的選項這些小地方。
+   放在檔案最後，蓋掉上面晨白的舊設定。 */
+body.pv-theme-daylight{
+  --pv-navy-d-rgb:30 34 42;            /* 陰影、細線、玻璃底用中性墨色，不再偏藍 */
+  --pv-sand:#e8eaee;--pv-sand-rgb:232 234 238;--pv-sand-l:#f6f7f9;--pv-sand-d:#2456a6;--pv-sand-b:#111827;
+  --pv-canvas:#fafafa;--pv-line:#e8e9ec;--pv-gray-bg:#f4f5f7;--pv-pill-bg:#f4f5f7;--pv-ink:#1a1d23;--pv-muted:#5f6670;
+  --pv-blue-bg:#eef3fc;--pv-blue-line:#cddaf2;
+  --pv-hero-ink:#4a515c;--pv-hero-strong:#111827;
+  --pv-hero-bg:radial-gradient(80% 120% at 100% 0%,rgb(236 240 248 / .9) 0,rgb(236 240 248 / 0) 60%),radial-gradient(70% 100% at 0% 100%,rgb(250 240 232 / .7) 0,rgb(250 240 232 / 0) 60%),#fff;
+  --pv-glow-1:232 236 244;--pv-glow-2:246 234 226;--pv-glow-3:230 240 236;--pv-glow-4:238 234 246}
+body.pv-theme-daylight .pv-hero{border:1px solid var(--pv-line);box-shadow:0 1px 2px rgb(30 34 42 / .04),0 12px 32px rgb(30 34 42 / .06)}
+body.pv-theme-daylight #doc .pv-hero h1{color:#111827}
+body.pv-theme-daylight .pv-hero .pv-badge{color:var(--pv-muted);border-color:var(--pv-line);background:#fff}
+body.pv-theme-daylight #doc a.pv-ask,body.pv-theme-daylight .pv-ask{background:var(--pv-sand-l);border:1px solid var(--pv-line);color:var(--pv-hero-ink)}
+body.pv-theme-daylight #doc .pv-due{color:var(--pv-ink);font-weight:600}
+body.pv-theme-daylight #doc .pv-sec>h2{color:var(--pv-ink)}
+body.pv-theme-daylight .pv-eyebrow{color:var(--pv-navy)}
+body.pv-theme-daylight .pv-q-n,body.pv-theme-daylight .pv-chip.n{background:var(--pv-ink)}
+body.pv-theme-daylight .pv-q{border-color:var(--pv-ink)}
+/* 底部進度列：白底、墨色字，只有「複製結果」是藍色 */
+body.pv-theme-daylight .pv-bar{background:rgb(255 255 255 / .96);color:var(--pv-ink);border-top:1px solid var(--pv-line);box-shadow:0 -6px 24px rgb(30 34 42 / .06)}
+body.pv-theme-daylight .pv-bar .pv-next{background:var(--pv-gray-bg);color:var(--pv-ink);border:1px solid var(--pv-line)}
+body.pv-theme-daylight .pv-bar .pv-copy{background:var(--pv-navy);color:#fff}
+body.pv-theme-daylight .pv-meter{background:var(--pv-line)}
+body.pv-theme-daylight .pv-meter i{background:var(--pv-navy)}
+body.pv-theme-daylight .pv-tocbtn{color:var(--pv-ink);border-color:var(--pv-line);background:#fff}
+body.pv-theme-daylight .pv-tocbtn[aria-expanded="true"]{background:var(--pv-gray-bg);border-color:var(--pv-line);color:var(--pv-ink)}
+body.pv-theme-daylight .pv-tocbtn.is-fab{background:#fff;color:var(--pv-ink);border:1px solid var(--pv-line);box-shadow:0 6px 20px rgb(30 34 42 / .12)}
+body.pv-theme-daylight .pv-toast{background:var(--pv-ink)}
+/* 霧面玻璃版的晨白：白色玻璃膠囊 */
+body.pv-glass.pv-theme-daylight .pv-hero{background:linear-gradient(140deg,rgb(255 255 255 / .82),rgb(255 255 255 / .62));border:1px solid rgb(255 255 255 / .95);box-shadow:inset 0 1px 0 #fff,0 18px 44px rgb(30 34 42 / .08)}
+body.pv-glass.pv-theme-daylight .pv-hero .pv-badge,body.pv-glass.pv-theme-daylight #doc a.pv-ask,body.pv-glass.pv-theme-daylight .pv-ask{background:rgb(255 255 255 / .6);border-color:rgb(30 34 42 / .08)}
+body.pv-glass.pv-theme-daylight .pv-hero .pv-badge{color:var(--pv-muted)}
+body.pv-glass.pv-theme-daylight #doc .pv-due{color:var(--pv-ink)}
+body.pv-glass.pv-theme-daylight .pv-bar{background:rgb(255 255 255 / .74);border:1px solid rgb(255 255 255 / .9);box-shadow:inset 0 1px 0 #fff,0 14px 40px rgb(30 34 42 / .14)}
+body.pv-glass.pv-theme-daylight .pv-bar .pv-next{background:rgb(255 255 255 / .7);border:1px solid rgb(30 34 42 / .08)}
+body.pv-glass.pv-theme-daylight .pv-bar .pv-copy{background:var(--pv-navy)}
+body.pv-glass.pv-theme-daylight .pv-meter{background:rgb(30 34 42 / .08)}
+body.pv-glass.pv-theme-daylight .pv-meter i{background:var(--pv-navy)}
+body.pv-glass.pv-theme-daylight .pv-tocbtn{background:rgb(255 255 255 / .7);border-color:rgb(30 34 42 / .1)}
+body.pv-glass.pv-theme-daylight .pv-tocbtn.is-fab{background:rgb(255 255 255 / .74)}
+/* 晨白的「說明」框：主色那組是中性墨色，這裡指定回藍色，不然會變成灰框 */
+:is(body.pv-glass,body.pv-theme-daylight).pv-theme-daylight .pv-callout--blue{--c:var(--pv-navy);--c-rgb:36 86 166}
+/* 「說明」「白話」這類灰色框：灰色漸層看起來髒，改成接近白的底、細灰框，只靠標籤小圓點分辨 */
+:is(body.pv-glass,body.pv-theme-daylight) .pv-callout--gray{--c:var(--pv-muted);--c-rgb:120 128 140;
+  background:linear-gradient(105deg,rgb(120 128 140 / .07) 0%,rgb(120 128 140 / .02) 50%,rgb(255 255 255 / 0) 100%),rgb(255 255 255 / .72);
+  border-color:rgb(120 128 140 / .18);box-shadow:inset 0 1px 0 rgb(255 255 255 / .9),0 6px 18px rgb(30 34 42 / .04)}

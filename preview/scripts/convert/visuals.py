@@ -344,4 +344,85 @@ def lint(md):
         warnings.append(f'同一件事講了兩次：「{text_a[:28]}」（{place_a}）和「{text_b[:28]}」（{place_b}），留一處就好')
     if len(repeats) > 4:
         warnings.append(f'另外還有 {len(repeats) - 4} 組重複句')
+    note = unsourced_numbers(md)
+    if note:
+        warnings.append(note)
     return warnings
+
+
+# ---------- 數字沒附出處（2026-11-27 起）：只抓算出來的數字，段為單位 ----------
+# 實測 78 份真實頁：命中 5 份，4 份真缺。金額、人數不查（課程定價、門檻、訂金這類本來就是事實，查了誤報太多）。
+_SRC_NUM = r'\d[\d,，]*(?:\.\d+)?'
+_SRC_DERIVED = re.compile(_SRC_NUM + r'\s?[%％]|百分之[一二三四五六七八九十\d]+|(?<![統完達組構形變贊])[一二兩三四五六七八九]成(?![交功立績長員為是])'
+                          r'|(?:中位數|平均)[^\n\d]{0,6}?' + _SRC_NUM)
+_SRC_HINT = re.compile(
+    r'來源|出處|依據|根據|資料來自|數據來自|拉自|截至|截止到|查自|統計|報表|逐字稿|問卷'
+    r'|(?:我|剛|先|都|逐\S)?(?:查了|查過|查完|查到|掃過|掃了|算過|算了|量過|數過|撈出|撈了|拉了|讀回)'
+    r'|後台(?:顯示|數字|資料|紀錄|記錄|報表|查|拉|看|匯出)|(?:從|在)\S{1,12}(?:後台|報表|試算表|儀表板|Analytics|GA)'
+    r'|你(?:自己)?(?:說|一直說|講|寫|給)|照抄|官方|公告|定價|售價|報價')
+_SRC_TOOL = re.compile(r'Search Console|Analytics|GA4?\b|Meta|廣告管理員|LINE@|LINE 官方|Skool|Kit\b|ConvertKit'
+                       r'|Stripe|綠界|藍新|PressCart|後台|系統設定|資料庫|試算表|儀表板|掃描|盤點|紀錄|記錄')
+_SRC_LINK = re.compile(r'\]\((?:https?://|\.{0,2}/|[^)\s]+\.(?:md|html|pdf|csv|json|xlsx))|https?://')
+_SRC_TERMS = re.compile(r'訂金|尾款|頭期|分潤|抽成|拆帳|打\S?折|\d\s?折|折扣|機率|中獎|抽中|優惠|稅金|營業稅|手續費|利率|佣金|退費|寬|高度|尺寸|持股|股份|扣繳|稅率|透明|縮放')
+_SRC_APPENDIX = re.compile(r'^(?:附[：:、\s]|附錄|推估|假設|算法|資料來源|數字來源|出處)', re.M)
+_SRC_SKIP = ('明細', 'text', 'txt', 'bash', 'sh', 'json', '', '首屏', '題目', '待辦')
+
+
+def _src_sections(md):
+    out, title, buf, in_fence = [], '（開頭）', [], False
+    for line in md.split('\n'):
+        if line.startswith('```'):
+            in_fence = not in_fence
+        if not in_fence and re.match(r'^##\s', line):
+            out.append((title, '\n'.join(buf)))
+            title, buf = line[3:].strip(), []
+            continue
+        buf.append(line)
+    out.append((title, '\n'.join(buf)))
+    return out
+
+
+def _src_derived(body):
+    out, in_fence, lang = [], False, ''
+    for line in body.split('\n'):
+        if line.startswith('```'):
+            if not in_fence:
+                m = re.match(r'^```\s*(\S*)', line)
+                in_fence, lang = True, (m[1] if m else '')
+            else:
+                in_fence = False
+            continue
+        if in_fence and lang in _SRC_SKIP:
+            continue
+        if line.lstrip().startswith('>') and '示意' in line:
+            continue
+        line = re.sub(r'`[^`]+`|\]\([^)]*\)', '', line)
+        for m in _SRC_DERIVED.finditer(line):
+            if _SRC_TERMS.search(line[max(0, m.start() - 8):m.end() + 4]):   # 訂金 50%、打八折是約定，不是統計
+                continue
+            out.append(m.group(0))
+    return out
+
+
+def unsourced_numbers(md):
+    """有百分比、比率、平均、中位數的段落，段內卻看不出數字從哪來，回傳一條提醒；沒有就回傳 None。
+    首屏與開頭不查（摘要的出處通常寫在下面）；全頁有「附：推估與假設」這類段就整頁放過。"""
+    secs = _src_sections(md)
+    if any(_SRC_APPENDIX.search(t) for t, _b in secs):
+        return None
+    if re.search(r'(?:資料)?來源[：:]|資料時間', secs[0][1]):   # 首屏下面已經寫了整頁的資料來源
+        return None
+    bad = []
+    for title, body in secs:
+        if title == '（開頭）' or re.search(r'獎品|機率|抽獎', title):
+            continue
+        if not _src_derived(body):
+            continue
+        if _SRC_HINT.search(body) or _SRC_LINK.search(body) or _SRC_TOOL.search(body) or '```明細' in body:
+            continue
+        bad.append(title)
+    if not bad:
+        return None
+    names = '、'.join(f'「{t.split("｜")[0][:12]}」' for t in bad[:3])
+    return (f'{names}段有百分比或比率，但看不出從哪算來的：段尾補一句「來源：哪份報表或後台、截至哪天」，'
+            '算法收進「```明細」')

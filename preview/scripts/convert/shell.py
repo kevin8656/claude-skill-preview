@@ -72,19 +72,25 @@ BAR = ('<div class="pv-bar"><div class="pv-bar-in"><div class="pv-bar-txt"><span
        '<button type="button" data-close-fallback style="float:right">關閉</button></p><textarea readonly></textarea></div>')
 
 
-def page(title, key, main, *, round_no=1, legacy=True, system_fonts=True, wide=False, scripts=''):
+THEMES = ('daylight', 'navy', 'graphite', 'ocean', 'indigo', 'cocoa')
+
+
+def page(title, key, main, *, round_no=1, legacy=True, system_fonts=True, wide=False, scripts='', theme='daylight', glass=False):
     """組出整頁。scripts 是要排在互動程式之前的額外 script（例如標題斷詞），評論 overlay 之後再由 inject 加在最後。"""
     css = ''
     if legacy:
         css = '\n'.join(p.read_text(encoding='utf-8') for p in LEGACY_CSS) + '\n'
     css += (HERE / 'shell-navy.css').read_text(encoding='utf-8')
+    if theme != 'navy' or glass:   # 只有深藍暖米不用 themes.css（它的顏色就寫在 shell-navy.css 裡）
+        css += '\n' + (HERE / 'themes.css').read_text(encoding='utf-8')
+    skin = f' pv-theme-{theme}' + (' pv-glass' if glass else '')
     js = (HERE / 'runtime.js').read_text(encoding='utf-8')
     return f'''<!DOCTYPE html>
 <html lang="zh-Hant" class="{'pv-sysfont' if system_fonts else 'pv-webfont'}"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>{esc(title)}</title><style>{css}</style></head>
-<body class="pv-navy{' pv-wide' if wide else ''}" data-pv-key="{esc(key)}" data-pv-title="{esc(title)}" data-pv-round="{int(round_no)}">
+<body class="pv-navy{skin}{' pv-wide' if wide else ''}" data-pv-key="{esc(key)}" data-pv-title="{esc(title)}" data-pv-round="{int(round_no)}">
 <main id="doc">
 {main}
 </main>
