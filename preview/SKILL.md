@@ -61,9 +61,18 @@ echo "$SKILL_DIR"
 - 想換顏色改 `scripts/convert/themes.css`（見〈配色〉）；版面、間距改 `scripts/convert/shell-navy.css`。改完重跑產生器。
 - 版面只有一套，配色可以換（見下面〈配色〉）。舊版（白底、左側目錄）寫的 md 照樣能跑，產出來就是新樣子。
 
+### 第一次使用：先問要哪套配色
+
+每個使用者可以存一套自己的預設配色，存在技能資料夾外面（`~/.claude/preview-config.json`），更新技能也不會不見。
+
+1. 剛安裝好，或產頁時印出「還沒設定預設配色」，先跑 `python3 "$SKILL_DIR/scripts/md-to-preview.py" --show-default` 確認。
+2. 還沒設定就問使用者，一次問兩件事：要哪套配色（照下面〈配色〉表格，每套附一句適合什麼），要不要霧面玻璃。建議選項是晨白、不加霧面玻璃。使用者想先看樣子，就用 `assets/example.md` 照他想看的幾套各產一頁打開給他比。
+3. 他選好就存起來：`python3 "$SKILL_DIR/scripts/md-to-preview.py" --set-default --theme <名稱>`（要霧面玻璃再加 `--glass`）。之後每頁不用再給 `--theme`。
+4. 使用者之後說「預設改成某某配色」，一樣用 `--set-default` 重存。只有這一頁想換，就在這次產頁加 `--theme`、`--glass` 或 `--no-glass`，不要改預設。
+
 ### 配色
 
-使用者沒指定就用預設的晨白。使用者說「換個顏色」「用黑白的」「想要玻璃質感」時，產頁加 `--theme` 或 `--glass`：
+使用者沒存過預設就用晨白。使用者說「換個顏色」「用黑白的」「想要玻璃質感」時，產頁加 `--theme` 或 `--glass`：
 
 | `--theme` | 樣子 | 適合 |
 |---|---|---|
@@ -270,7 +279,9 @@ python3 "$SKILL_DIR/scripts/md-to-preview.py" "<來源>.md" "<輸出>.html" \
 | `--fold "3,4"` | 把指定層級的標題收成可展開的段落，長清單頁用 |
 | `--no-overlay` | 不加評論功能的乾淨版 |
 | `--icon` | 分頁小圖示上的字或 emoji；不給就用標題第一個字 |
-| `--theme` | 配色：`daylight`（預設）、`navy`、`graphite`、`ocean`、`indigo`、`cocoa`，見〈配色〉 |
+| `--theme` | 這一頁的配色：`daylight`、`navy`、`graphite`、`ocean`、`indigo`、`cocoa`；不給就用存過的預設，沒存過是 `daylight`，見〈配色〉 |
+| `--no-glass` | 預設存了霧面玻璃、這一頁不要時用 |
+| `--set-default`、`--show-default` | 存、查使用者自己的預設配色，見〈第一次使用〉 |
 | `--glass` | 霧面玻璃質感，可以跟任何配色一起用 |
 
 字型：🚨 用預設 `copy` 時，**要傳給別人就把 HTML 和 `preview-fonts/` 資料夾一起打包**，只傳 HTML 會掉回系統字（還是能用，只是比較不好看）。只有自己看、或想要單一檔案方便傳，就加 `--fonts none`。

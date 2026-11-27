@@ -547,10 +547,24 @@ def make_page_navy(body, title, badges, mode, config, key, *, fold=False, hero=N
     return injector.inject(page, mode=mode, config=config)
 
 
+# 使用者自己選的預設配色存在技能資料夾外面，更新技能（整個資料夾換掉）也不會不見
+CONFIG_PATH = Path.home() / '.claude' / 'preview-config.json'
+
+
+def load_defaults():
+    """讀使用者存的預設配色；沒有存過就回傳 None，讓 Claude 知道要先問。"""
+    try:
+        data = json.loads(CONFIG_PATH.read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return None
+    theme = data.get('theme') if data.get('theme') in shell.THEMES else 'daylight'
+    return {'theme': theme, 'glass': bool(data.get('glass'))}
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    parser.add_argument('source', help='來源 Markdown')
-    parser.add_argument('output', help='輸出 HTML')
+    parser.add_argument('source', nargs='?', help='來源 Markdown')
+    parser.add_argument('output', nargs='?', help='輸出 HTML')
     for name in ('title', 'key', 'identities', 'badges'):
         parser.add_argument('--' + name)
     parser.add_argument('--no-overlay', action='store_true', help='不注入評論功能（乾淨版）')
@@ -560,11 +574,29 @@ def main(argv=None):
     parser.add_argument('--fold', help='要摺疊的標題層級，逗號分隔（例 "3,4"）；長頁專用，預設不摺')
     parser.add_argument('--layout', choices=('auto', 'sections', 'sheet'), default='auto',
                         help='版面：sections＝每個 ## 一段；sheet＝內文整份放一張白卡（原文審稿）。auto：加了 --no-lint 或摺疊 ## 時用 sheet')
-    parser.add_argument('--theme', choices=shell.THEMES, default='daylight',
-                        help='配色：daylight 晨白（預設，全白）、navy 深藍暖米、graphite 石墨黑白、ocean 海洋青、indigo 靛紫、cocoa 可可棕')
-    parser.add_argument('--glass', action='store_true', help='霧面玻璃質感，可以跟任何配色一起用')
+    parser.add_argument('--theme', choices=shell.THEMES,
+                        help='配色：不給就用存過的預設（沒存過是 daylight）。daylight 晨白（全白）、navy 深藍暖米、graphite 石墨黑白、ocean 海洋青、indigo 靛紫、cocoa 可可棕')
+    parser.add_argument('--glass', action='store_true', default=None, help='霧面玻璃質感，可以跟任何配色一起用')
+    parser.add_argument('--no-glass', dest='glass', action='store_false', help='這頁不要霧面玻璃（預設存了霧面玻璃時用）')
+    parser.add_argument('--set-default', action='store_true', help='把 --theme、--glass 存成之後每頁的預設，存完就結束，不產頁')
+    parser.add_argument('--show-default', action='store_true', help='印出目前存的預設配色；沒存過會印「還沒設定」')
     parser.add_argument('--round', type=int, default=1, help='第幾輪審稿，寫進匯出的機器碼（預設 1）')
     args = parser.parse_args(argv)
+    saved = load_defaults()
+    if args.show_default:
+        print(f'目前預設：{saved["theme"]}' + ('＋霧面玻璃' if saved['glass'] else '') + f'（存在 {CONFIG_PATH}）' if saved
+              else f'還沒設定預設配色（會用 daylight）。設定方式：--set-default --theme <名稱> [--glass]')
+        return 0
+    if args.set_default:
+        data = {'theme': args.theme or 'daylight', 'glass': bool(args.glass)}
+        CONFIG_PATH.parent.mkdir(parents=True, exist_ok=True)
+        CONFIG_PATH.write_text(json.dumps(data, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
+        print(f'已存成預設：{data["theme"]}' + ('＋霧面玻璃' if data['glass'] else '') + f'（{CONFIG_PATH}）')
+        return 0
+    if not args.source or not args.output:
+        parser.error('要給來源 md 與輸出 html 兩個路徑')
+    theme = args.theme or (saved['theme'] if saved else 'daylight')
+    glass = args.glass if args.glass is not None else (saved['glass'] if saved else False)
     src, dst = Path(args.source), Path(args.output)
     fold_levels = {int(x) for x in (args.fold or '').replace('h', '').split(',') if x.strip()}
     try:
@@ -590,7 +622,7 @@ def main(argv=None):
             asks = blocks.questions or blocks.todos
             layout = 'sheet' if (args.no_lint or 2 in fold_levels) and not asks else 'sections'
         page = make_page_navy(body, title, badges, mode, config, key, fold=bool(fold_levels), hero=blocks.hero,
-                              lead=lead, layout=layout, round_no=args.round, system_fonts=args.fonts == 'none', theme=args.theme, glass=args.glass)
+                              lead=lead, layout=layout, round_no=args.round, system_fonts=args.fonts == 'none', theme=theme, glass=glass)
         dst.parent.mkdir(parents=True, exist_ok=True)
         page = injector.ensure_fonts(page, dst, args.fonts)
         page = injector.ensure_favicon(page, title=title, icon=args.icon)
@@ -600,7 +632,9 @@ def main(argv=None):
             page = page[:font_style.start()] + page[font_style.end():]
             page = page.replace('<style>', font_style.group(0) + '\n<style>', 1)
         dst.write_text(page, encoding='utf-8')
-        print(f'已產出 {dst}｜{len(page):,} 字元')
+        print(f'已產出 {dst}｜{len(page):,} 字元｜配色 {theme}' + ('＋霧面玻璃' if glass else ''))
+        if saved is None and args.theme is None:
+            print('提醒：還沒設定預設配色，這頁用晨白。第一次用請先問使用者要哪套配色，再用 --set-default 存起來')
         if notes:
             print(f'版面體檢：{len(notes)} 項提醒（解說型頁面請改完 md 重跑；原文審稿頁加 --no-lint）')
             for note in notes:
